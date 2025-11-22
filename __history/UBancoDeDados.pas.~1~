@@ -1,0 +1,20 @@
+unit UBancoDeDados;
+
+interface
+
+uses
+  UContaBancaria, System.Generics.Collections;
+
+var
+  ListaContas: TObjectList<TContaBancaria>;
+  ContaLogada: TContaBancaria;
+
+implementation
+
+initialization
+  ListaContas := TObjectList<TContaBancaria>.Create(True); // True = libera memória dos objetos
+finalization
+  ListaContas.Free;
+
+end.
+

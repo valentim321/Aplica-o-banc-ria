@@ -1,0 +1,45 @@
+unit TelaPrincipal;
+
+interface
+
+uses
+  UUsuario, UBancoDeDados, UUsuarioService,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Imaging.jpeg,
+  Vcl.StdCtrls, Vcl.Mask;
+
+type
+  TfrmTelaPrincipal = class(TForm)
+    pnlPrincipal: TPanel;
+    grpConta: TGroupBox;
+    lblConta: TLabel;
+    lblTitular: TLabel;
+    lblSaldo: TLabel;
+    grpOperacao: TGroupBox;
+    RadioButton1: TRadioButton;
+    RadioButton2: TRadioButton;
+    lbledtValor: TLabeledEdit;
+    btnConcluir: TButton;
+    grpExtrato: TGroupBox;
+    procedure FormShow(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaPrincipal: TfrmTelaPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+procedure TfrmTelaPrincipal.FormShow(Sender: TObject);
+begin
+  lblConta.Caption := 'Conta: ' + ContaLogada.NumeroConta;
+  lblTitular.Caption := 'Titular: ' + UsuarioLogado.Nome;
+  lblSaldo.Caption := 'Saldo: ' + FormatFloat('0.00', ContaLogada.Saldo);
+end;
+
+end.

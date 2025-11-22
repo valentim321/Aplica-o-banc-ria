@@ -1,0 +1,23 @@
+program Banco;
+
+uses
+  Vcl.Forms,
+  Vcl.Themes,
+  Vcl.Styles,
+  TelaLogin in 'TelaLogin.pas' {TelaDeLogin},
+  TelaPrincipal in 'TelaPrincipal.pas' {frmTelaPrincipal},
+  TelaCadastroDeConta in 'TelaCadastroDeConta.pas' {frmTelaCadastrarConta},
+  UContaBancaria in 'UContaBancaria.pas',
+  UBancoDeDados in 'UBancoDeDados.pas',
+  UUsuario in 'UUsuario.pas',
+  UUsuarioService in 'UUsuarioService.pas';
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TTelaDeLogin, TelaDeLogin);
+  Application.Run;
+end.
+

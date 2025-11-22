@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2025/11/20 16:02:49.000.856,=C:\Users\felip\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit8.pas</Transaction>
+    <Transaction>2025/11/20 16:05:52.000.575,C:\Users\felip\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit8.dfm=C:\ProjetoBanco\TelaPrincipal.dfm</Transaction>
+    <Transaction>2025/11/20 16:05:52.000.575,C:\Users\felip\OneDrive\Documentos\Embarcadero\Studio\Projects\Unit8.pas=C:\ProjetoBanco\TelaPrincipal.pas</Transaction>
+    <Transaction>2025/11/20 16:06:07.000.031,C:\Users\felip\OneDrive\Documentos\Embarcadero\Studio\Projects\Project8.dproj=C:\ProjetoBanco\Banco.dproj</Transaction>
+    <Transaction>2025/11/20 16:15:53.000.633,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/20 16:16:13.000.957,C:\ProjetoBanco\Unit1.pas=C:\ProjetoBanco\Telanova.pas</Transaction>
+    <Transaction>2025/11/20 16:18:06.000.125,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/20 16:18:28.000.277,C:\ProjetoBanco\Unit1.dfm=C:\ProjetoBanco\TelaCadastro.dfm</Transaction>
+    <Transaction>2025/11/20 16:18:28.000.277,C:\ProjetoBanco\Unit1.pas=C:\ProjetoBanco\TelaCadastro.pas</Transaction>
+    <Transaction>2025/11/20 16:59:48.000.333,C:\ProjetoBanco\TelaCadastroDeConta.dfm=C:\ProjetoBanco\TelaPrincipal.dfm</Transaction>
+    <Transaction>2025/11/20 16:59:48.000.333,C:\ProjetoBanco\TelaCadastroDeConta.pas=C:\ProjetoBanco\TelaPrincipal.pas</Transaction>
+    <Transaction>2025/11/20 17:00:38.000.313,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/20 17:00:55.000.547,C:\ProjetoBanco\TelaPrincipal.dfm=C:\ProjetoBanco\Unit1.dfm</Transaction>
+    <Transaction>2025/11/20 17:00:55.000.547,C:\ProjetoBanco\TelaPrincipal.pas=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/20 17:30:15.000.522,=C:\ProjetoBanco\TelaLogin.pas</Transaction>
+    <Transaction>2025/11/20 19:39:34.000.929,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/20 19:41:33.000.017,C:\ProjetoBanco\UContaBancaria.pas=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/22 10:49:00.000.393,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/22 10:49:27.000.907,C:\ProjetoBanco\UBancoDeDados.pas=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/22 11:00:38.000.511,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/22 11:00:57.000.835,C:\ProjetoBanco\UUsuario.pas=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/22 11:05:54.000.576,=C:\ProjetoBanco\Unit1.pas</Transaction>
+    <Transaction>2025/11/22 11:06:13.000.623,C:\ProjetoBanco\UUsuarioService.pas=C:\ProjetoBanco\Unit1.pas</Transaction>
+  </Transactions>
+	<ProjectSortOrder AutoSort="0" SortType="0">
+    <File Path="TelaPrincipal.pas"/>
+    <File Path="TelaPrincipal.dfm"/>
+    <File Path="TelaCadastroDeConta.pas"/>
+    <File Path="TelaCadastroDeConta.dfm"/>
+    <File Path="TelaLogin.pas"/>
+    <File Path="TelaLogin.dfm"/>
+    <File Path="UContaBancaria.pas"/>
+    <File Path="UBancoDeDados.pas"/>
+    <File Path="UUsuario.pas"/>
+    <File Path="UUsuarioService.pas"/>
+  </ProjectSortOrder>
+</BorlandProject>

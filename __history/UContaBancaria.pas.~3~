@@ -1,0 +1,16 @@
+unit UContaBancaria;
+
+interface
+
+type
+TContaBancaria  = class
+  private
+  public
+
+end;
+
+
+
+implementation
+
+end.

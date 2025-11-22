@@ -1,0 +1,15 @@
+program Banco;
+
+uses
+  Vcl.Forms,
+  TelaPrincipal in 'TelaPrincipal.pas' {TelaPrincipalBanco},
+  Telanova in 'Telanova.pas';
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TTelaPrincipalBanco, TelaPrincipalBanco);
+  Application.Run;
+end.

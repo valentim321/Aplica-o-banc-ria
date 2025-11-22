@@ -1,0 +1,109 @@
+unit TelaPrincipal;
+
+interface
+
+uses
+  UUsuario, UBancoDeDados, UUsuarioService,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Imaging.jpeg,
+  Vcl.StdCtrls, Vcl.Mask;
+
+type
+  TfrmTelaPrincipal = class(TForm)
+    pnlPrincipal: TPanel;
+    grpConta: TGroupBox;
+    lblConta: TLabel;
+    lblTitular: TLabel;
+    lblSaldo: TLabel;
+    grpOperacao: TGroupBox;
+    rdbDepositar: TRadioButton;
+    rdbSacar: TRadioButton;
+    lbledtValor: TLabeledEdit;
+    btnConcluir: TButton;
+    grpExtrato: TGroupBox;
+    mmoExtrato: TMemo;
+    procedure FormShow(Sender: TObject);
+    procedure AtualizarTela;
+    procedure btnConcluirClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaPrincipal: TfrmTelaPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+procedure TfrmTelaPrincipal.AtualizarTela;
+begin
+  if Assigned(ContaLogada) and Assigned(UsuarioLogado) then
+  begin
+    lblConta.Caption := 'Conta: ' + ContaLogada.NumeroConta;
+    lblTitular.Caption := 'Titular: ' + UsuarioLogado.Nome;
+    lblSaldo.Caption := 'Saldo: ' + FormatFloat('0.00', ContaLogada.Saldo);
+  end;
+end;
+
+procedure TfrmTelaPrincipal.btnConcluirClick(Sender: TObject);
+var
+  Valor: Double;
+  Operacao: string;
+begin
+  // valida valor
+  if not TryStrToFloat(lbledtValor.Text, Valor) then
+  begin
+    ShowMessage('Digite um valor válido.');
+    Exit;
+  end;
+
+  if Valor <= 0 then
+  begin
+    ShowMessage('O valor deve ser maior que zero.');
+    Exit;
+  end;
+
+  // operação selecionada
+  if rdbDepositar.Checked then
+  begin
+    // DEPÓSITO
+    ContaLogada.Depositar(Valor);
+    Operacao := 'Depósito';
+  end
+  else if rdbSacar.Checked then
+  begin
+    // SAQUE
+    if not ContaLogada.Sacar(Valor) then
+    begin
+      ShowMessage('Saldo insuficiente para saque.');
+      Exit;
+    end;
+    Operacao := 'Saque';
+  end
+  else
+  begin
+    ShowMessage('Selecione uma operação.');
+    Exit;
+  end;
+
+  // Atualiza saldo na tela
+  AtualizarTela;
+
+  // Registra no extrato
+  MemoExtrato.Lines.Add(Operacao + ' de R$ ' + FormatFloat('0.00', Valor));
+  MemoExtrato.Lines.Add('Saldo atual: R$ ' + FormatFloat('0.00', ContaLogada.Saldo));
+  MemoExtrato.Lines.Add('--------------------------------------------');
+
+  // Limpa campo
+  lbledtValor.Clear;
+end;
+
+procedure TfrmTelaPrincipal.FormShow(Sender: TObject);
+begin
+  AtualizarTela;
+end;
+
+end.

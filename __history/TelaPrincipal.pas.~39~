@@ -1,0 +1,244 @@
+unit TelaPrincipal;
+
+interface
+
+uses
+  UUsuario, UBancoDeDados, Uunit TelaPrincipal, Vcl.StdCtrls, Vcl.Mask,
+  Vcl.ExtCtrls, Vcl.Controls, System.Classes;
+
+interface
+
+uses
+  UUsuario, UBancoDeDados, UUsuarioService,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes,
+  Vcl.Graphics, Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Imaging.jpeg,
+  Vcl.StdCtrls, Vcl.Mask;
+
+type
+  TfrmTelaPrincipal = class(TForm)
+    pnlPrincipal: TPanel;
+    grpConta: TGroupBox;
+    lblConta: TLabel;
+    lblTitular: TLabel;
+    lblSaldo: TLabel;
+    grpOperacao: TGroupBox;
+    rdbDepositar: TRadioButton;
+    rdbSacar: TRadioButton;
+    lbledtValor: TLabeledEdit;
+    btnConcluir: TButton;
+    grpExtrato: TGroupBox;
+    mmoExtrato: TMemo;
+
+    procedure FormShow(Sender: TObject);
+    procedure btnConcluirClick(Sender: TObject);
+
+  private
+    procedure AtualizarTela;
+    function ValorDigitado: Double;
+    procedure RegistrarExtrato(const Operacao: string; Valor: Double);
+  public
+  end;
+
+var
+  frmTelaPrincipal: TfrmTelaPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+{-----------------------------}
+{   Função segura de valor    }
+{-----------------------------}
+
+function TfrmTelaPrincipal.ValorDigitado: Double;
+var
+  V: Double;
+  Texto: string;
+begin
+  Texto := lbledtValor.Text.Trim;
+
+  // impede valor vazio
+  if Texto = '' then
+    raise Exception.Create('Informe um valor.');
+
+  // aceita valores com vírgula ou ponto
+  Texto := Texto.Replace('.', ',');
+
+  // validação numérica
+  if not TryStrToFloat(Texto, V) then
+    raise Exception.Create('Digite um valor válido.');
+
+  if V <= 0 then
+    raise Exception.Create('O valor deve ser maior que zero.');
+
+  Result := V;
+end;
+
+{-----------------------------}
+{      Atualizar informações  }
+{-----------------------------}
+
+procedure TfrmTelaPrincipal.AtualizarTela;
+begin
+  if Assigned(ContaLogada) and Assigned(UsuarioLogado) then
+  begin
+    lblConta.Caption  := 'Conta: '   + ContaLogada.NumeroConta;
+    lblTitular.Caption := 'Titular: ' + UsuarioLogado.Nome;
+    lblSaldo.Caption   := 'Saldo: '   + FormatFloat('0.00', ContaLogada.Saldo);
+  end;
+end;
+
+{-----------------------------------------------}
+{ Adiciona registro ao extrato e formata saída  }
+{-----------------------------------------------}
+
+procedure TfrmTelaPrincipal.RegistrarExtrato(const Operacao: string; Valor: Double);
+begin
+  mmoExtrato.Lines.Add(FormatDateTime('dd/mm/yyyy hh:nn:ss', Now));
+  mmoExtrato.Lines.Add(Operacao + ' de R$ ' + FormatFloat('0.00', Valor));
+  mmoExtrato.Lines.Add('Saldo atual: R$ ' + FormatFloat('0.00', ContaLogada.Saldo));
+  mmoExtrato.Lines.Add('--------------------------------------------');
+end;
+
+{-----------------------------}
+{   Clique no botão concluir  }
+{-----------------------------}
+
+procedure TfrmTelaPrincipal.btnConcluirClick(Sender: TObject);
+var
+  Valor: Double;
+begin
+  try
+    Valor := ValorDigitado; // já valida e converte
+
+    // DEPÓSITO
+    if rdbDepositar.Checked then
+    begin
+      ContaLogada.Depositar(Valor);
+      RegistrarExtrato('Depósito', Valor);
+    end
+    // SAQUE
+    else if rdbSacar.Checked then
+    begin
+      if not ContaLogada.Sacar(Valor) then
+        raise Exception.Create('Saldo insuficiente para saque.');
+
+      RegistrarExtrato('Saque', Valor);
+    end
+    else
+      raise Exception.Create('Selecione uma operação.');
+
+    // atualizar tela e limpar campo
+    AtualizarTela;
+    lbledtValor.Clear;
+
+  except
+    on E: Exception do
+      ShowMessage(E.Message);
+  end;
+end;
+
+{-----------------------------}
+{       Ao mostrar a tela     }
+{-----------------------------}
+
+procedure TfrmTelaPrincipal.FormShow(Sender: TObject);
+begin
+  AtualizarTela;
+end;
+
+end.
+UsuarioService,
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.ExtCtrls, Vcl.Imaging.jpeg,
+  Vcl.StdCtrls, Vcl.Mask;
+
+type
+  TfrmTelaPrincipal = class(TForm)
+    pnlPrincipal: TPanel;
+    grpConta: TGroupBox;
+    lblConta: TLabel;
+    lblTitular: TLabel;
+    lblSaldo: TLabel;
+    grpOperacao: TGroupBox;
+    rdbDepositar: TRadioButton;
+    rdbSacar: TRadioButton;
+    lbledtValor: TLabeledEdit;
+    btnConcluir: TButton;
+    grpExtrato: TGroupBox;
+    mmoExtrato: TMemo;
+    procedure FormShow(Sender: TObject);
+    procedure AtualizarTela;
+    procedure btnConcluirClick(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmTelaPrincipal: TfrmTelaPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+procedure TfrmTelaPrincipal.AtualizarTela;
+begin
+  if Assigned(ContaLogada) and Assigned(UsuarioLogado) then
+  begin
+    lblConta.Caption := 'Conta: ' + ContaLogada.NumeroConta;
+    lblTitular.Caption := 'Titular: ' + UsuarioLogado.Nome;
+    lblSaldo.Caption := 'Saldo: ' + FormatFloat('0.00', ContaLogada.Saldo);
+  end;
+end;
+
+procedure TfrmTelaPrincipal.btnConcluirClick(Sender: TObject);
+var
+  Valor: Double;
+  Operacao: string;
+begin
+  if not TryStrToFloat(lbledtValor.Text, Valor) then
+  begin
+    ShowMessage('Digite um valor válido.');
+    Exit;
+  end;
+
+  if Valor <= 0 then
+  begin
+    ShowMessage('O valor deve ser maior que zero.');
+    Exit;
+  end;
+
+  if rdbDepositar.Checked then
+  begin
+    ContaLogada.Depositar(Valor);
+    Operacao := 'Depósito';
+  end
+  else if rdbSacar.Checked then
+  begin
+    if not ContaLogada.Sacar(Valor) then
+    begin
+      ShowMessage('Saldo insuficiente para saque.');
+      Exit;
+    end;
+    Operacao := 'Saque';
+  end
+  else
+  begin
+    ShowMessage('Selecione uma operação.');
+    Exit;
+  end;
+  AtualizarTela;
+  mmoExtrato.Lines.Add(Operacao + ' de R$ ' + FormatFloat('0.00', Valor));
+  mmoExtrato.Lines.Add('Saldo atual: R$ ' + FormatFloat('0.00', ContaLogada.Saldo));
+  mmoExtrato.Lines.Add('--------------------------------------------');
+  lbledtValor.Clear;
+end;
+
+procedure TfrmTelaPrincipal.FormShow(Sender: TObject);
+begin
+  AtualizarTela;
+end;
+
+end.
